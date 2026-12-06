@@ -49,11 +49,7 @@ module counter (input clk,
                 @(posedge clk) (!rst) && (!load)&&(bin)&&(!up_down)|->($past(count,1)-3'd1);
         endproperty
 
-        assert property(rst_prty)
-                $display(rst);
-        else
-                $display("failed");
-
+        assert property(rst_prty);
         assert property(load_prty);
         assert property(bin_prty);
         assert property(up_down_prty);
